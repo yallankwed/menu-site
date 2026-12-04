@@ -48,6 +48,43 @@
     </div>
   </div>
 </footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartbar-info">
+    <strong id="barCount">0</strong> <span class="u" id="barWord">صنف</span>
+    <span class="dot">·</span>
+    <span id="barTotal">0 ج.م</span>
+  </div>
+  <button class="btn-primary" id="openSheet">أكمل الطلب</button>
+</div>
+
+<div class="sheetwrap" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+    <div class="sheet-head">
+      <h2 id="sheettitle">طلبك</h2>
+      <button class="x" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div id="sheetitems" class="sitems"></div>
+      <label class="field">
+        <span>رقم الترابيزة</span>
+        <input id="table" inputmode="numeric" autocomplete="off" placeholder="مثال: 12" maxlength="12" />
+      </label>
+      <label class="field">
+        <span>ملاحظات (اختياري)</span>
+        <input id="note" autocomplete="off" placeholder="مثال: من غير بصل" maxlength="300" />
+      </label>
+    </div>
+    <div class="sheet-foot">
+      <div class="sum"><span>الإجمالي</span><strong id="sheettotal">0 ج.م</strong></div>
+      <button class="btn-primary" id="confirm">تأكيد الطلب</button>
+      <button class="btn-primary" id="okbtn" style="display:none">تمام</button>
+      <div class="hint" id="sheetmsg"></div>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
