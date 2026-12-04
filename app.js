@@ -11,10 +11,11 @@ let active = 'all';
 let query = '';
 
 function card(item) {
-  return `<article class="card">
+  const off = item.available === false;
+  return `<article class="card${off ? ' off' : ''}">
     <div class="thumb" style="background:${item.color}">${dishIcon}</div>
     <div class="info"><h2>${item.name}</h2><p>${item.desc}</p></div>
-    <div class="price">${money(item.price)} ج.م</div>
+    <div class="price">${off ? 'خلص' : money(item.price) + ' ج.م'}</div>
   </article>`;
 }
 
