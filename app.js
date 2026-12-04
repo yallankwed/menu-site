@@ -2,9 +2,11 @@
 // المصدر الأساسي هو لوحة التعديل (Cloudflare)؛ ولو مش متاحة بنقرأ ملف menu.json الموجود في الريبو،
 // فالصفحة بتفتح فورًا وبعدها تتحدّث بأحدث نسخة.
 const dishIcon = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 38h40a20 20 0 0 0-40 0z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 45h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-const money = (n) => new Intl.NumberFormat('ar-EG').format(n);
+const money = (n) => new Intl.NumberFormat('ar-EG-u-nu-latn').format(n);
 
 const MENU_API = 'https://menu-api.yallankwed.workers.dev/menu';
+const IMG_BASE = 'https://menu-api.yallankwed.workers.dev/img/';
+const PHOTO = {grill: 'grill', main: 'main', drinks: 'drinks', dessert: 'dessert'};
 
 let data = null;
 let active = 'all';
@@ -12,8 +14,11 @@ let query = '';
 
 function card(item) {
   const off = item.available === false;
+  const photo = PHOTO[item.cat];
   return `<article class="card${off ? ' off' : ''}">
-    <div class="thumb" style="background:${item.color}">${dishIcon}</div>
+    <div class="thumb" style="background:${item.color}">${
+      photo ? `<img src="${IMG_BASE + photo}" alt="" loading="lazy" width="80" height="80">` : dishIcon
+    }</div>
     <div class="info"><h2>${item.name}</h2><p>${item.desc}</p></div>
     <div class="price">${off ? 'خلص' : money(item.price) + ' ج.م'}</div>
   </article>`;
@@ -56,19 +61,18 @@ function apply(json) {
   render();
 }
 
-// 1) الملف المحلي: الصفحة تفتح على طول
-fetch('menu.json')
-  .then((r) => r.json())
-  .then(apply)
-  .catch(() => {});
-
-// 2) لوحة التعديل: أحدث نسخة تحل محل الملف
-fetch(MENU_API, {cache: 'no-store'})
-  .then((r) => (r.ok ? r.json() : Promise.reject(new Error('api'))))
-  .then(apply)
-  .catch(() => {
-    if (!data) document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل المنيو</div>';
-  });
+// المصدر الوحيد للأسعار هو لوحة التعديل — مفيش نسخة محلية قديمة تعرض أسعار غلط.
+let tries = 0;
+function load() {
+  fetch(MENU_API, {cache: 'no-store'})
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('api'))))
+    .then(apply)
+    .catch(() => {
+      if (++tries < 3) return setTimeout(load, 900);
+      if (!data) document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل المنيو — حدّث الصفحة</div>';
+    });
+}
+load();
 
 document.getElementById('q').addEventListener('input', (e) => {
   query = e.target.value;
