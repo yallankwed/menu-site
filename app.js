@@ -55,7 +55,7 @@ function apply(json) {
   if (!json || !Array.isArray(json.items)) return;
   data = json;
   document.title = `${json.restaurant} — المنيو`;
-  document.getElementById('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-EG');
+  document.getElementById('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-EG-u-nu-latn');
   if (!json.categories.some((c) => c.id === active)) active = 'all';
   tabs();
   render();
