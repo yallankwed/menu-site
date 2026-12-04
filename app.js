@@ -58,6 +58,13 @@ function apply(json) {
   if (!json || !Array.isArray(json.items)) return;
   data = json;
   document.title = `${json.restaurant} — المنيو`;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const initial = (json.restaurant || '').trim().charAt(0) || 'ش';
+  setTxt('brandname', json.restaurant);
+  setTxt('brandmark', initial);
+  setTxt('footname', json.restaurant);
+  setTxt('footcopy', json.restaurant);
+  setTxt('footmark', initial);
   document.getElementById('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-EG-u-nu-latn');
   if (!json.categories.some((c) => c.id === active)) active = 'all';
   tabs();
