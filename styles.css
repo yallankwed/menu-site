@@ -1,1 +1,41 @@
-
+:root{
+  --sand:#F7F1E6; --card:#FFFFFF; --ink:#1E2430; --soft:#6B7280; --line:#E6DCCB;
+  --accent:#EE6210; --accent-soft:#FDEBDD;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--sand);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--sand);padding:16px 16px 8px;
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;border-radius:14px;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.brand h1{margin:0;font-size:20px;font-weight:700}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.search{display:flex;align-items:center;gap:8px;margin-top:12px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.search svg{width:18px;height:18px;color:var(--soft)}
+.search input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:118px;
+  background:var(--sand);z-index:4;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:8px 18px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{display:grid;grid-template-columns:1fr;gap:12px;padding:4px 16px 28px}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:10px}
+.thumb{width:74px;height:74px;border-radius:16px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:center;color:#fff}
+.thumb svg{width:34px;height:34px}
+.info{flex:1;min-width:0}
+.info h2{margin:0;font-size:16px;font-weight:600}
+.info p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.price{font-weight:700;color:var(--accent);font-size:17px;white-space:nowrap}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;gap:8px;padding:14px 16px 26px;
+  color:var(--soft);font-size:12px;border-top:1px solid var(--line)}
+@media (min-width:720px){
+  .list{grid-template-columns:1fr 1fr;max-width:900px;margin:0 auto}
+  .top,.tabs,.foot{max-width:900px;margin:0 auto}
+}
