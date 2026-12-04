@@ -193,14 +193,16 @@ function paintSheet() {
   sheetItems.innerHTML = ids.map((id) => {
     const it = itemById(id);
     if (!it) return '';
+    const qty = cart[id];
     return `<div class="sitem">
-      <div class="sname">${it.name}<span>${money(it.price)} ج.م</span></div>
+      <div class="sname">${it.name}</div>
+      <div class="sline">${money(it.price * qty)} ج.م</div>
+      <div class="spric">${qty > 1 ? `${money(it.price)} ج.م للصنف` : ''}</div>
       <div class="qty">
         <button data-dec="${it.id}" aria-label="قلّل ${it.name}">−</button>
-        <span>${cart[id]}</span>
+        <span>${qty}</span>
         <button data-inc="${it.id}" aria-label="زوّد ${it.name}">+</button>
       </div>
-      <div class="sline">${money(it.price * cart[id])} ج.م</div>
     </div>`;
   }).join('') || '<div class="empty">السلة فاضية</div>';
   sheetTotal.textContent = money(cartTotal()) + ' ج.م';
