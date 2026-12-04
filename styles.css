@@ -9,6 +9,12 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .list,.doc{flex:1 0 auto}
 .top{position:sticky;top:0;z-index:5;background:var(--sand);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px;
   border-bottom:1px solid var(--line)}
+/* header + chips stick as one block so nothing can slide between them */
+.headwrap{position:sticky;top:0;z-index:6;background:var(--sand);
+  padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.headwrap .top{position:static;top:auto;z-index:auto;background:transparent;
+  padding:14px 16px 0;border-bottom:0}
+.headwrap .tabs{position:static;top:auto;z-index:auto;background:transparent;padding:10px 16px 12px}
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:46px;height:46px;border-radius:14px;background:var(--accent);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
