@@ -1,0 +1,21 @@
+{
+  "restaurant": "مطعم الشرق",
+  "currency": "ج.م",
+  "categories": [
+    {"id": "grill", "name": "مشويات"},
+    {"id": "main", "name": "أكلات"},
+    {"id": "drinks", "name": "مشروبات"},
+    {"id": "dessert", "name": "حلويات"}
+  ],
+  "items": [
+    {"id": "m1", "cat": "grill", "name": "مشويات مشكلة", "price": 220, "desc": "كباب، كفتة، شيش طاووق", "color": "#C0563B"},
+    {"id": "m2", "cat": "grill", "name": "شيش طاووق", "price": 190, "desc": "مع أرز وسلطة", "color": "#B4522F"},
+    {"id": "m3", "cat": "grill", "name": "كباب", "price": 210, "desc": "لحم بلدي مشوي", "color": "#9C4A2C"},
+    {"id": "m4", "cat": "main", "name": "كشري", "price": 45, "desc": "طبق كشري كامل", "color": "#8E6A3E"},
+    {"id": "m5", "cat": "main", "name": "ملفوف", "price": 75, "desc": "محشي ورق عنب", "color": "#6E8C4A"},
+    {"id": "m6", "cat": "drinks", "name": "عصير مانجا", "price": 30, "desc": "طازج", "color": "#D89A2A"},
+    {"id": "m7", "cat": "drinks", "name": "ليمون نعناع", "price": 25, "desc": "مثلج", "color": "#5B8C4A"},
+    {"id": "m8", "cat": "dessert", "name": "أم علي", "price": 45, "desc": "بالقشطة والمكسرات", "color": "#B07A3C"},
+    {"id": "m9", "cat": "dessert", "name": "بسبوسة", "price": 35, "desc": "سادة أو بالقشطة", "color": "#C9A46A"}
+  ]
+}
