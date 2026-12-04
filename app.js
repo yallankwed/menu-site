@@ -59,7 +59,8 @@ function apply(json) {
   data = json;
   document.title = `${json.restaurant} — المنيو`;
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  const initial = (json.restaurant || '').trim().charAt(0) || 'ش';
+  const words = (json.restaurant || '').trim().split(/\s+/);
+  const initial = (words[words.length - 1] || '').charAt(0) || 'ش';
   setTxt('brandname', json.restaurant);
   setTxt('brandmark', initial);
   setTxt('footname', json.restaurant);
