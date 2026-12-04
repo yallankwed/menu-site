@@ -10,6 +10,8 @@ const money = (n) => new Intl.NumberFormat('ar-EG-u-nu-latn').format(n);
 const MENU_API = 'https://menu-api.yallankwed.workers.dev/menu';
 const IMG_BASE = 'https://menu-api.yallankwed.workers.dev/img/';
 const PHOTO = {grill: 'grill', main: 'main', drinks: 'drinks', dessert: 'dessert'};
+// صورة لكل صنف على حدة (نفس الاستايل) — ولو الصنف مش موجود بنرجع لصورة القسم
+const ITEM_PHOTO = {m1:'m1', m2:'m2', m3:'m3', m4:'m4', m5:'m5', m6:'m6', m7:'m7', m8:'m8', m9:'m9'};
 
 let data = null;
 let active = 'all';
@@ -17,10 +19,11 @@ let query = '';
 
 function card(item) {
   const off = item.available === false;
-  const photo = PHOTO[item.cat];
+  const own = ITEM_PHOTO[item.id];
+  const photo = own ? IMG_BASE + own : (PHOTO[item.cat] ? IMG_BASE + PHOTO[item.cat] : null);
   return `<article class="card${off ? ' off' : ''}">
     <div class="thumb" style="background:${item.color}">${
-      photo ? `<img src="${IMG_BASE + photo}" alt="" loading="lazy" width="80" height="80">` : dishIcon
+      photo ? `<img src="${photo}" alt="" loading="lazy" width="80" height="80">` : dishIcon
     }</div>
     <div class="info"><h2>${item.name}</h2><p>${item.desc}</p></div>
     <div class="price">${off ? 'خلص' : money(item.price) + ' ج.م'}</div>
@@ -60,7 +63,8 @@ function apply(json) {
   document.title = `${json.restaurant} — المنيو`;
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   const words = (json.restaurant || '').trim().split(/\s+/);
-  const initial = (words[words.length - 1] || '').charAt(0) || 'ش';
+  const lastWord = (words[words.length - 1] || '').replace(/^ال/, '');
+  const initial = lastWord.charAt(0) || 'ش';
   setTxt('brandname', json.restaurant);
   setTxt('brandmark', initial);
   setTxt('footname', json.restaurant);
