@@ -1,6 +1,9 @@
 // منيو المطعم: الأصناف والأسعار بتتعدل من لوحة التعديل، والصفحة بتبني نفسها من البيانات.
 // المصدر الأساسي هو لوحة التعديل (Cloudflare)؛ ولو مش متاحة بنقرأ ملف menu.json الموجود في الريبو،
 // فالصفحة بتفتح فورًا وبعدها تتحدّث بأحدث نسخة.
+// الصفحة تبدأ من فوق عند التحديث
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
 const dishIcon = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 38h40a20 20 0 0 0-40 0z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 45h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 const money = (n) => new Intl.NumberFormat('ar-EG-u-nu-latn').format(n);
 
