@@ -1,6 +1,10 @@
-// منيو المطعم: كل الأصناف والأسعار في menu.json، والصفحة بتبني نفسها منه.
+// منيو المطعم: الأصناف والأسعار بتتعدل من لوحة التعديل، والصفحة بتبني نفسها من البيانات.
+// المصدر الأساسي هو لوحة التعديل (Cloudflare)؛ ولو مش متاحة بنقرأ ملف menu.json الموجود في الريبو،
+// فالصفحة بتفتح فورًا وبعدها تتحدّث بأحدث نسخة.
 const dishIcon = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 38h40a20 20 0 0 0-40 0z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 45h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 const money = (n) => new Intl.NumberFormat('ar-EG').format(n);
+
+const MENU_API = 'https://menu-api.yallankwed.workers.dev/menu';
 
 let data = null;
 let active = 'all';
@@ -15,6 +19,7 @@ function card(item) {
 }
 
 function render() {
+  if (!data) return;
   const q = query.trim();
   const items = data.items.filter((it) =>
     (active === 'all' || it.cat === active) &&
@@ -30,26 +35,38 @@ function tabs() {
   document.getElementById('tabs').innerHTML = all.map((c) =>
     `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id === active}">${c.name}</button>`
   ).join('');
-  document.getElementById('tabs').addEventListener('click', (e) => {
-    const b = e.target.closest('.tab');
-    if (!b) return;
-    active = b.dataset.id;
-    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.id === active));
-    render();
-  });
 }
 
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  active = b.dataset.id;
+  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.id === active));
+  render();
+});
+
+function apply(json) {
+  if (!json || !Array.isArray(json.items)) return;
+  data = json;
+  document.title = `${json.restaurant} — المنيو`;
+  document.getElementById('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-EG');
+  if (!json.categories.some((c) => c.id === active)) active = 'all';
+  tabs();
+  render();
+}
+
+// 1) الملف المحلي: الصفحة تفتح على طول
 fetch('menu.json')
   .then((r) => r.json())
-  .then((json) => {
-    data = json;
-    document.title = `${json.restaurant} — المنيو`;
-    document.getElementById('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-EG');
-    tabs();
-    render();
-  })
+  .then(apply)
+  .catch(() => {});
+
+// 2) لوحة التعديل: أحدث نسخة تحل محل الملف
+fetch(MENU_API, {cache: 'no-store'})
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error('api'))))
+  .then(apply)
   .catch(() => {
-    document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل المنيو</div>';
+    if (!data) document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل المنيو</div>';
   });
 
 document.getElementById('q').addEventListener('input', (e) => {
